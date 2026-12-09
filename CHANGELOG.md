@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - Control4 lights (on/off and brightness) discovered and controlled locally, with a periodic refresh.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather driver and their manifest entries.
 
-[Unreleased]: https://github.com/gboulvin/gladys-control4/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-control4/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-control4/releases/tag/v1.1.0
