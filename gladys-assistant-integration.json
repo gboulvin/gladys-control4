@@ -3,147 +3,283 @@
   "type": "device",
   "name": "Control4",
   "description": {
-    "en": "Control4 home automation system: lights and equipment of the controller, locally",
-    "fr": "Intégration Control4 pour Gladys Assistant.",
-    "de": "Control4-Integration für Gladys Assistant.",
-    "es": "Integración de Control4 para Gladys Assistant."
+    "en": "Control the lights of your Control4 controller from Gladys, over the local network",
+    "fr": "Pilotez les lampes de votre contrôleur Control4 depuis Gladys, en local",
+    "de": "Steuern Sie die Lichter Ihres Control4-Controllers aus Gladys, lokal im Heimnetz",
+    "es": "Controle las luces de su controlador Control4 desde Gladys, en la red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-control4:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-control4/main/cover.png",
   "categories": ["protocols", "lighting"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the local address of your Control4 controller and your Control4 account. The account is only used once to get an access token; lights are then controlled locally.",
+        "fr": "Saisissez l'adresse locale de votre contrôleur Control4 et votre compte Control4. Le compte ne sert qu'à obtenir un jeton d'accès ; les lampes sont ensuite pilotées en local.",
+        "de": "Geben Sie die lokale Adresse Ihres Control4-Controllers und Ihr Control4-Konto ein. Das Konto dient nur einmal zum Abruf eines Tokens; die Lichter werden danach lokal gesteuert.",
+        "es": "Introduzca la dirección local de su controlador Control4 y su cuenta Control4. La cuenta solo sirve una vez para obtener un token; las luces se controlan después en local."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "controller_ip",
+      "type": "string",
+      "label": {
+        "en": "Controller address",
+        "fr": "Adresse du contrôleur",
+        "de": "Controller-Adresse",
+        "es": "Dirección del controlador"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address of the controller on your network (a fixed address is recommended).",
+        "fr": "Adresse IP du contrôleur sur votre réseau (une adresse fixe est recommandée).",
+        "de": "IP-Adresse des Controllers in Ihrem Netzwerk (feste Adresse empfohlen).",
+        "es": "Dirección IP del controlador en su red (se recomienda una dirección fija)."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Control4 email",
+        "fr": "Email Control4",
+        "de": "Control4-E-Mail",
+        "es": "Correo de Control4"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Control4 password",
+        "fr": "Mot de passe Control4",
+        "de": "Control4-Passwort",
+        "es": "Contraseña de Control4"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the controller is read, in seconds.",
+        "fr": "Fréquence de lecture du contrôleur, en secondes.",
+        "de": "Wie oft der Controller gelesen wird, in Sekunden.",
+        "es": "Frecuencia de lectura del controlador, en segundos."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 30,
+      "min": 5,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "light_state_changed",
+      "label": {
+        "en": "Light switched on or off",
+        "fr": "Lampe allumée ou éteinte",
+        "de": "Licht ein- oder ausgeschaltet",
+        "es": "Luz encendida o apagada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A Control4 light was switched on or off (wall keypad, app or Gladys).",
+        "fr": "Une lampe Control4 a été allumée ou éteinte (clavier mural, appli ou Gladys).",
+        "de": "Ein Control4-Licht wurde ein- oder ausgeschaltet (Wandtaster, App oder Gladys).",
+        "es": "Una luz Control4 se encendió o apagó (teclado, app o Gladys)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Light",
+            "fr": "Lampe",
+            "de": "Licht",
+            "es": "Luz"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "An",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Light name",
+            "fr": "Nom de la lampe",
+            "de": "Name des Lichts",
+            "es": "Nombre de la luz"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Brightness (%)",
+            "fr": "Luminosité (%)",
+            "de": "Helligkeit (%)",
+            "es": "Brillo (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "controller_connection_changed",
+      "label": {
+        "en": "Controller connection changed",
+        "fr": "Connexion du contrôleur modifiée",
+        "de": "Controller-Verbindung geändert",
+        "es": "Conexión del controlador modificada"
+      },
+      "description": {
+        "en": "The Control4 controller became unreachable or came back online.",
+        "fr": "Le contrôleur Control4 est devenu injoignable ou est revenu en ligne.",
+        "de": "Der Control4-Controller ist nicht mehr erreichbar oder wieder online.",
+        "es": "El controlador Control4 dejó de responder o volvió a estar en línea."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "options": [
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_light",
+      "label": {
+        "en": "Set a light",
+        "fr": "Régler une lampe",
+        "de": "Licht einstellen",
+        "es": "Ajustar una luz"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Set a Control4 light to a brightness (0 turns it off).",
+        "fr": "Règle une lampe Control4 sur une luminosité (0 l'éteint).",
+        "de": "Stellt ein Control4-Licht auf eine Helligkeit ein (0 schaltet aus).",
+        "es": "Ajusta una luz Control4 a un brillo (0 la apaga)."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +287,108 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Light",
+            "fr": "Lampe",
+            "de": "Licht",
+            "es": "Luz"
+          },
           "required": true
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Brightness (%)",
+            "fr": "Luminosité (%)",
+            "de": "Helligkeit (%)",
+            "es": "Brillo (%)"
+          },
+          "required": true,
+          "default": 100,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Resulting brightness (%)",
+            "fr": "Luminosité obtenue (%)",
+            "de": "Resultierende Helligkeit (%)",
+            "es": "Brillo resultante (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_lights",
+      "label": {
+        "en": "Refresh the lights",
+        "fr": "Rafraîchir les lampes",
+        "de": "Lichter aktualisieren",
+        "es": "Actualizar las luces"
+      },
+      "description": {
+        "en": "Read the controller now and count the lights that are on.",
+        "fr": "Lit le contrôleur maintenant et compte les lampes allumées.",
+        "de": "Liest den Controller jetzt und zählt die eingeschalteten Lichter.",
+        "es": "Lee el controlador ahora y cuenta las luces encendidas."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "refreshed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Controller reached",
+            "fr": "Contrôleur joint",
+            "de": "Controller erreicht",
+            "es": "Controlador alcanzado"
+          }
+        },
+        {
+          "key": "lights_on",
+          "type": "number",
+          "label": {
+            "en": "Lights on",
+            "fr": "Lampes allumées",
+            "de": "Lichter an",
+            "es": "Luces encendidas"
+          }
+        },
+        {
+          "key": "lights_total",
+          "type": "number",
+          "label": {
+            "en": "Lights in total",
+            "fr": "Lampes au total",
+            "de": "Lichter insgesamt",
+            "es": "Luces en total"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "lights_status",
+      "label": {
+        "en": "Control4 lights",
+        "fr": "Lampes Control4",
+        "de": "Control4-Lichter",
+        "es": "Luces Control4"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Controller connection, lights on and live light states, with an all-off button.",
+        "fr": "Connexion du contrôleur, lampes allumées et états en direct, avec un bouton tout éteindre.",
+        "de": "Controller-Verbindung, eingeschaltete Lichter und Live-Zustände mit Alles-aus-Taste.",
+        "es": "Conexión del controlador, luces encendidas y estados en vivo, con botón de apagar todo."
+      },
+      "icon": "lightbulb",
+      "action_timeout_seconds": 30
     }
   ]
 }
