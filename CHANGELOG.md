@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Control4 integration, created from the Gladys JavaScript template.
+- Control4 lights (on/off and brightness) discovered and controlled locally, with a periodic refresh.
+- Scene triggers _Light switched on or off_ and _Controller connection changed_.
+- Scene actions _Set a light_ and _Refresh the lights_, and the _Control4 lights_ dashboard widget.
+- "Test the connection" button, and en/fr/de/es texts and documentation.
+
+### Removed
+
+- The template demo devices, weather driver and their manifest entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-control4/commits/main

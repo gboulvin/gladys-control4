@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b1f33"/>
+  <circle cx="400" cy="210" r="150" fill="#f5a623" opacity="0.15"/>
+  <circle cx="400" cy="210" r="95" fill="#f5a623" opacity="0.25"/>
+  <path d="M400 110 a75 75 0 0 1 40 138 v32 h-80 v-32 a75 75 0 0 1 40 -138 z" fill="#ffd166"/>
+  <rect x="362" y="288" width="76" height="14" rx="5" fill="#9fb3c8"/>
+  <rect x="372" y="308" width="56" height="14" rx="5" fill="#9fb3c8"/>
+  <g stroke="#ffd166" stroke-width="8" stroke-linecap="round">
+    <line x1="400" y1="40" x2="400" y2="68"/><line x1="285" y1="85" x2="304" y2="105"/><line x1="515" y1="85" x2="496" y2="105"/>
+    <line x1="240" y1="190" x2="268" y2="190"/><line x1="560" y1="190" x2="532" y2="190"/>
+  </g>
+  <text x="400" y="430" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" fill="#ffffff" text-anchor="middle">Control4</text>
+  <text x="400" y="480" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#9fb3c8" text-anchor="middle">Gladys Assistant · local</text>
+</svg>
