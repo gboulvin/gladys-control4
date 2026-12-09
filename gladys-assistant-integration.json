@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Control4",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Control4 home automation system: lights and equipment of the controller, locally",
+    "fr": "Intégration Control4 pour Gladys Assistant.",
+    "de": "Control4-Integration für Gladys Assistant.",
+    "es": "Integración de Control4 para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-control4:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-control4/main/cover.png",
+  "categories": ["protocols", "lighting"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
